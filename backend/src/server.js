@@ -44,7 +44,7 @@ app.use('/api/', limiter);
 
 // CORS
 app.use(cors({
-  origin: [process.env.FRONTEND_URL || 'http://localhost:4200', 'http://localhost:4200'],
+  origin: true,
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
@@ -61,7 +61,7 @@ app.use(morgan('combined', { stream: { write: (msg) => logger.info(msg.trim()) }
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
 
 // Health check
-app.get('/health', (req, res) => {
+const healthCheck = (req, res) => {
   res.json({
     status: 'healthy',
     service: 'Budget Monitor API',
@@ -70,7 +70,12 @@ app.get('/health', (req, res) => {
     database: 'MongoDB',
     stack: 'MEAN',
   });
-});
+};
+
+app.get('/', healthCheck);
+app.get('/health', healthCheck);
+app.get('/api', healthCheck);
+app.get('/api/health', healthCheck);
 
 // API Routes
 app.use('/api/auth', authRoutes);
