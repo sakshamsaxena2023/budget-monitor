@@ -12,7 +12,6 @@ const departmentSchema = new mongoose.Schema({
   address: { type: String, trim: true },
 }, { timestamps: true });
 
-departmentSchema.index({ code: 1 });
 departmentSchema.index({ isActive: 1 });
 
 module.exports = mongoose.model('Department', departmentSchema);
