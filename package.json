@@ -1,0 +1,15 @@
+{
+  "name": "budget-monitor-root",
+  "version": "1.0.0",
+  "description": "AI-Based Budget Utilization Monitoring System — Root Workspace",
+  "scripts": {
+    "seed": "npm run seed --prefix backend",
+    "test": "npm test --prefix backend",
+    "start:backend": "npm start --prefix backend",
+    "start:frontend": "npm start --prefix frontend",
+    "build:frontend": "npm run build --prefix frontend"
+  },
+  "keywords": ["mean-stack", "budget-monitor", "government-finances"],
+  "author": "Budget Monitor Team",
+  "license": "ISC"
+}
